@@ -404,57 +404,92 @@ function renderLandingView() {
         <div class="relative" style="overflow: hidden;">
             <!-- Hero Section -->
             <section class="hero-section">
-                <div class="hero-overlay"></div>
+                <div class="hero-overlay" style="background: linear-gradient(to bottom, rgba(0,0,0,0.90), rgba(0,0,0,0.85), rgba(0,0,0,0.95));"></div>
                 <div class="spotlight spotlight-left"></div>
                 <div class="spotlight spotlight-right"></div>
                 
-                <div class="hero-content" style="display: flex; flex-direction: column; gap: 1.5rem;">
-                    <p class="font-cinzel text-gold" style="font-size: 0.875rem; letter-spacing: 0.4em; text-transform: uppercase;">Estás invitado a la gala de</p>
-                    <h1 class="hero-title text-gold-gradient">
+                <!-- Decorative gold lines -->
+                <div style="position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(to right, transparent, rgba(212,175,55,0.3), transparent); z-index: 10;"></div>
+                <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 1px; background: linear-gradient(to right, transparent, rgba(212,175,55,0.3), transparent); z-index: 10;"></div>
+                
+                <div class="hero-content" style="display: flex; flex-direction: column; gap: 1.5rem; align-items: center; text-align: center;">
+                    <p class="font-cinzel text-gold" style="font-size: 0.875rem; letter-spacing: 0.4em; text-transform: uppercase; filter: drop-shadow(0 0 8px rgba(212,175,55,0.5));">Estás invitado a la gala de</p>
+                    <h1 class="hero-title text-gold-gradient" style="filter: drop-shadow(0 0 15px rgba(212,175,55,0.4)); text-align: center;">
                         ${EVENT_DETAILS.NAME}
                     </h1>
-                    <p class="font-playfair italic" style="font-size: 1.5rem; color: rgba(255,255,255,0.9); letter-spacing: 0.3em;">
+                    <p class="font-playfair italic" style="font-size: 1.5rem; color: #fff; letter-spacing: 0.3em; filter: drop-shadow(0 2px 8px rgba(0,0,0,0.8)); text-align: center;">
                         ${EVENT_DETAILS.HOST} &bull; ${EVENT_DETAILS.SUBTITLE}
                     </p>
                     
-                    <div style="display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 2rem;">
-                        <button class="btn btn-primary shine-effect" data-action="open-register">
+                    <div style="display: flex; flex-direction: column; gap: 1rem; align-items: center; justify-content: center; margin-top: 2rem; width: 100%; max-width: 400px;">
+                        <button class="shine-effect" data-action="open-register"
+                                style="position: relative; background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C); color: #000; font-family: Cinzel, serif; font-weight: bold; padding: 1.125rem 2rem; font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; border: none; cursor: pointer; box-shadow: 0 0 30px rgba(212,175,55,0.4), inset 0 1px 0 rgba(255,255,255,0.3); transition: all 0.3s; overflow: hidden;"
+                                onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 0 40px rgba(212,175,55,0.6), inset 0 1px 0 rgba(255,255,255,0.3)';"
+                                onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 0 30px rgba(212,175,55,0.4), inset 0 1px 0 rgba(255,255,255,0.3)';"
+                                onmousedown="this.style.transform='scale(0.98)';"
+                                onmouseup="this.style.transform='scale(1.05)';">
                             CONFIRMAR ASISTENCIA
                         </button>
-                        <a href="#itinerario" class="btn btn-secondary">
+                        <a href="#itinerario" 
+                           style="position: relative; background: transparent; color: #D4AF37; font-family: Cinzel, serif; font-weight: bold; padding: 1.125rem 2rem; font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; border: 2px solid rgba(212,175,55,0.5); text-decoration: none; text-align: center; cursor: pointer; transition: all 0.3s; box-shadow: 0 0 20px rgba(212,175,55,0.2), inset 0 0 20px rgba(212,175,55,0.05);"
+                           onmouseover="this.style.background='rgba(212,175,55,0.15)'; this.style.borderColor='#D4AF37'; this.style.boxShadow='0 0 30px rgba(212,175,55,0.4), inset 0 0 30px rgba(212,175,55,0.1)'; this.style.color='#fff';"
+                           onmouseout="this.style.background='transparent'; this.style.borderColor='rgba(212,175,55,0.5)'; this.style.boxShadow='0 0 20px rgba(212,175,55,0.2), inset 0 0 20px rgba(212,175,55,0.05)'; this.style.color='#D4AF37';"
+                           onmousedown="this.style.transform='scale(0.98)';"
+                           onmouseup="this.style.transform='scale(1)';">
                             VER ITINERARIO
                         </a>
                     </div>
                 </div>
                 
-                <div style="position: absolute; bottom: 2.5rem; width: 100%; display: flex; flex-direction: column; align-items: center; color: rgba(212,175,55,0.6); font-family: Cinzel, serif; font-size: 0.875rem; letter-spacing: 0.2em; gap: 1rem;">
-                    <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center;">
-                        <span>${EVENT_DETAILS.DATE}</span>
-                        <span style="height: 1rem; width: 1px; background: rgba(212,175,55,0.3);"></span>
-                        <span>${EVENT_DETAILS.TIME}</span>
+                <div style="position: absolute; bottom: 2rem; width: 100%; display: flex; flex-direction: column; align-items: center; font-family: Cinzel, serif; gap: 1rem; z-index: 20; padding: 0 1.5rem;">
+                    <!-- Date & Time Info -->
+                    <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                        <div style="color: rgba(212,175,55,0.9); font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 700;">
+                            ${EVENT_DETAILS.DATE}
+                        </div>
+                        <div style="width: 40px; height: 1px; background: linear-gradient(to right, transparent, rgba(212,175,55,0.5), transparent);"></div>
+                        <div style="color: rgba(212,175,55,0.8); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;">
+                            ${EVENT_DETAILS.TIME}
+                        </div>
                     </div>
-                    <a href="${EVENT_DETAILS.MAP_URL}" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 0.5rem; color: #D4AF37; text-decoration: none; border-bottom: 1px solid rgba(212,175,55,0.2); transition: all 0.3s; text-transform: uppercase; letter-spacing: 0.3em;">
-                        📍 <span>${EVENT_DETAILS.LOCATION}</span> 🔗
+                    
+                    <!-- Location Link -->
+                    <a href="${EVENT_DETAILS.MAP_URL}" target="_blank" rel="noopener noreferrer" 
+                       style="display: inline-flex; flex-direction: column; align-items: center; gap: 0.25rem; color: rgba(212,175,55,0.75); text-decoration: none; transition: all 0.3s; padding: 0.5rem 1rem;"
+                       onmouseover="this.style.color='rgba(255,255,255,0.95)';"
+                       onmouseout="this.style.color='rgba(212,175,55,0.75)';">
+                        <span style="font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase; opacity: 0.6; font-weight: 400;">Ubicación</span>
+                        <span style="font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; border-bottom: 1px solid rgba(212,175,55,0.3); padding-bottom: 0.25rem; transition: all 0.3s;"
+                              onmouseover="this.style.borderBottomColor='rgba(212,175,55,0.8)'; this.style.letterSpacing='0.25em';"
+                              onmouseout="this.style.borderBottomColor='rgba(212,175,55,0.3)'; this.style.letterSpacing='0.2em';">
+                            ${EVENT_DETAILS.LOCATION}
+                        </span>
                     </a>
+                    
+                    <div style="width: 1px; height: 2.5rem; background: linear-gradient(to bottom, rgba(212,175,55,0.4), transparent); margin-top: 0.5rem;"></div>
+                </div>
+                    </a>
+                    
+                    <div style="width: 1px; height: 2rem; background: linear-gradient(to bottom, rgba(212,175,55,0.3), rgba(212,175,55,0.1), transparent);"></div>
                 </div>
             </section>
             
             <!-- Countdown -->
-            <section class="countdown-section">
-                <div class="countdown-container">
-                    <div class="countdown-item">
+            <section class="countdown-section" style="display: flex; justify-content: center; align-items: center;">
+                <div class="countdown-container" style="display: flex; justify-content: center; align-items: center; text-align: center;">
+                    <div class="countdown-item" style="text-align: center;">
                         <span class="countdown-value" id="countdown-days">00</span>
                         <span class="countdown-label">Días</span>
                     </div>
-                    <div class="countdown-item">
+                    <div class="countdown-item" style="text-align: center;">
                         <span class="countdown-value" id="countdown-hours">00</span>
                         <span class="countdown-label">Horas</span>
                     </div>
-                    <div class="countdown-item">
+                    <div class="countdown-item" style="text-align: center;">
                         <span class="countdown-value" id="countdown-minutes">00</span>
                         <span class="countdown-label">Minutos</span>
                     </div>
-                    <div class="countdown-item">
+                    <div class="countdown-item" style="text-align: center;">
                         <span class="countdown-value" id="countdown-seconds">00</span>
                         <span class="countdown-label">Segundos</span>
                     </div>
@@ -464,19 +499,20 @@ function renderLandingView() {
             <!-- Dresscode -->
             <section style="padding: 6rem 1.5rem; max-width: 90rem; margin: 0 auto;">
                 <div style="text-align: center; margin-bottom: 4rem;">
-                    <h2 class="font-cinzel text-gold-gradient" style="font-size: 2.25rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">Dresscode: Personaje de Cine</h2>
-                    <p class="font-playfair italic" style="font-size: 1.25rem; color: rgba(255,255,255,0.5); margin-bottom: 1rem;">"${EVENT_DETAILS.DRESSCODE_QUOTE}"</p>
+                    <h2 class="font-cinzel text-gold-gradient" style="font-size: clamp(1.5rem, 5vw, 2.25rem); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.1em;">Dresscode: Personaje de Cine</h2>
+                    <p class="font-playfair italic" style="font-size: clamp(1rem, 3vw, 1.25rem); color: rgba(255,255,255,0.5); margin-bottom: 1rem;">"${EVENT_DETAILS.DRESSCODE_QUOTE}"</p>
                     <p class="font-cinzel text-gold" style="font-size: 0.625rem; letter-spacing: 0.3em; text-transform: uppercase;">Selecciona una categoría para ver ejemplos reales</p>
                 </div>
                 
-                <div class="dresscode-grid">
+                <div class="dresscode-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; justify-items: center;">
                     ${DRESSCODE_CATEGORIES.map(cat => `
-                        <button class="dresscode-card hw-accelerate" data-action="open-dresscode" data-category-id="${cat.id}">
-                            <img src="${cat.coverImage}" alt="${cat.title}" loading="lazy" decoding="async" />
-                            <div class="dresscode-card-content">
-                                <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+                        <button class="dresscode-card hw-accelerate" data-action="open-dresscode" data-category-id="${cat.id}" style="width: 100%; max-width: 400px;">
+                            <img src="${cat.coverImage}" alt="${cat.title}" loading="lazy" decoding="async" style="object-fit: cover; object-position: center;" />
+                            <div class="dresscode-card-content" style="text-align: center;">
+                                <div style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 0.5rem;">
                                     <div style="height: 1px; width: 2rem; background: rgba(212,175,55,0.5); transition: width 0.3s;"></div>
                                     <span class="font-cinzel" style="color: #D4AF37; font-size: 0.625rem; letter-spacing: 0.3em; text-transform: uppercase;">Click para inspirarte</span>
+                                    <div style="height: 1px; width: 2rem; background: rgba(212,175,55,0.5); transition: width 0.3s;"></div>
                                 </div>
                                 <h3>${cat.title}</h3>
                                 <p style="font-size: 0.625rem; color: rgba(255,255,255,0.5); margin-top: 0.25rem;">${cat.description}</p>
@@ -489,19 +525,17 @@ function renderLandingView() {
             <!-- Categories -->
             <section style="padding: 6rem 1.5rem; background: rgba(0,0,0,0.5); border-top: 1px solid rgba(212,175,55,0.1); border-bottom: 1px solid rgba(212,175,55,0.1);">
                 <div style="max-width: 90rem; margin: 0 auto;">
-                    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; gap: 1rem;">
-                        <div>
-                            <p class="font-cinzel text-gold" style="font-size: 0.75rem; letter-spacing: 0.3em; margin-bottom: 0.5rem; text-transform: uppercase;">Categorías Oficiales</p>
-                            <h2 class="font-cinzel" style="font-size: 2.25rem; text-transform: uppercase; letter-spacing: 0.1em;">Estatuillas de la Noche</h2>
-                        </div>
-                        <p style="max-width: 28rem; color: rgba(255,255,255,0.4); font-size: 0.875rem; text-align: right;">
+                    <div style="text-align: center; margin-bottom: 4rem;">
+                        <p class="font-cinzel text-gold" style="font-size: 0.75rem; letter-spacing: 0.3em; margin-bottom: 0.5rem; text-transform: uppercase;">Categorías Oficiales</p>
+                        <h2 class="font-cinzel" style="font-size: clamp(1.5rem, 5vw, 2.25rem); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">Estatuillas de la Noche</h2>
+                        <p style="max-width: 40rem; margin: 0 auto; color: rgba(255,255,255,0.4); font-size: 0.875rem;">
                             Los premios serán elegidos por el público asistente mediante votación en vivo durante la gala.
                         </p>
                     </div>
                     
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
                         ${categories.map(cat => `
-                            <div style="padding: 2rem; border: 1px solid rgba(212,175,55,0.1); background: linear-gradient(to bottom right, rgba(212,175,55,0.05), transparent); transition: border-color 0.3s;" onmouseover="this.style.borderColor='rgba(212,175,55,0.3)'" onmouseout="this.style.borderColor='rgba(212,175,55,0.1)'">
+                            <div style="padding: 2rem; border: 1px solid rgba(212,175,55,0.1); background: linear-gradient(to bottom right, rgba(212,175,55,0.05), transparent); transition: border-color 0.3s; text-align: center;" onmouseover="this.style.borderColor='rgba(212,175,55,0.3)'" onmouseout="this.style.borderColor='rgba(212,175,55,0.1)'">
                                 <span style="font-size: 2.5rem; display: block; margin-bottom: 1rem;">${cat.icon}</span>
                                 <h4 class="font-cinzel text-gold" style="font-size: 1.125rem; margin-bottom: 0.5rem;">${cat.name}</h4>
                                 <p style="font-size: 0.625rem; color: rgba(255,255,255,0.3); letter-spacing: 0.3em; text-transform: uppercase;">Nominación Abierta</p>
@@ -512,25 +546,25 @@ function renderLandingView() {
             </section>
             
             <!-- Schedule -->
-            <section id="itinerario" style="padding: 8rem 1.5rem;">
-                <div class="timeline-container">
-                    <h2 class="font-cinzel" style="font-size: 1.875rem; text-align: center; margin-bottom: 6rem; letter-spacing: 0.5em; text-transform: uppercase; color: rgba(255,255,255,0.9);">
+            <section id="itinerario" style="padding: 6rem 1.5rem;">
+                <div style="max-width: 48rem; margin: 0 auto;">
+                    <h2 class="font-cinzel" style="font-size: clamp(1.5rem, 5vw, 1.875rem); text-align: center; margin-bottom: 4rem; letter-spacing: 0.4em; text-transform: uppercase; color: rgba(255,255,255,0.9);">
                         Itinerario de la Gala
                     </h2>
                     
-                    <div>
+                    <div class="timeline-container">
                         ${SCHEDULE.map(item => `
-                            <div class="timeline-item">
-                                <div class="timeline-dot">
+                            <div class="timeline-item" style="text-align: center;">
+                                <div class="timeline-dot" style="left: 50%; transform: translateX(-50%);">
                                     <div class="timeline-dot-inner"></div>
                                 </div>
-                                <div class="font-cinzel text-gold" style="font-size: 1.125rem; letter-spacing: 0.3em; margin-bottom: 0.25rem;">
+                                <div class="font-cinzel text-gold" style="font-size: 1rem; letter-spacing: 0.25em; margin-bottom: 0.5rem;">
                                     ${item.time}
                                 </div>
-                                <h3 class="font-cinzel" style="font-size: clamp(1.5rem, 4vw, 1.875rem); font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem;">
+                                <h3 class="font-cinzel" style="font-size: clamp(1.25rem, 4vw, 1.75rem); font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.75rem;">
                                     ${item.activity}
                                 </h3>
-                                <p style="color: rgba(255,255,255,0.4); font-size: 0.875rem; max-width: 32rem;">
+                                <p style="color: rgba(255,255,255,0.4); font-size: 0.875rem; max-width: 32rem; margin: 0 auto; line-height: 1.6;">
                                     ${item.description}
                                 </p>
                             </div>
@@ -552,7 +586,7 @@ function renderLandingView() {
                     </p>
                     <div style="padding-top: 2rem;">
                         <a href="${EVENT_DETAILS.MAP_URL}" target="_blank" class="btn btn-secondary" style="display: inline-flex; align-items: center; gap: 1rem;">
-                            🧭 Ver Mapa Oficial
+                            VER MAPA OFICIAL
                         </a>
                     </div>
                 </div>
@@ -571,15 +605,15 @@ function renderLandingView() {
                         </button>
                     </div>
                     
-                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 4rem 4rem; padding-top: 2.5rem;">
-                        <div class="font-cinzel" style="display: flex; align-items: center; gap: 0.75rem; color: rgba(255,255,255,0.5); font-size: 0.75rem; letter-spacing: 0.4em; text-transform: uppercase;">
-                            📍 <span>${EVENT_DETAILS.LOCATION}</span>
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; padding-top: 2.5rem;">
+                        <div class="font-cinzel" style="color: rgba(255,255,255,0.5); font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; text-align: center;">
+                            ${EVENT_DETAILS.LOCATION}
                         </div>
-                        <div class="font-cinzel" style="display: flex; align-items: center; gap: 0.75rem; color: rgba(255,255,255,0.5); font-size: 0.75rem; letter-spacing: 0.4em; text-transform: uppercase;">
-                            ⭐ <span>ESTRICTO DRESSCODE</span>
+                        <div class="font-cinzel" style="color: rgba(255,255,255,0.5); font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; text-align: center;">
+                            ESTRICTO DRESSCODE
                         </div>
-                        <div class="font-cinzel" style="display: flex; align-items: center; gap: 0.75rem; color: rgba(255,255,255,0.5); font-size: 0.75rem; letter-spacing: 0.4em; text-transform: uppercase;">
-                            🎫 <span>RSVP</span>
+                        <div class="font-cinzel" style="color: rgba(255,255,255,0.5); font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; text-align: center;">
+                            ENTRADA POR INVITACIÓN
                         </div>
                     </div>
                     
@@ -602,8 +636,7 @@ function renderRegistrationModal() {
                 
                 <div style="display: flex; flex-direction: column; gap: 2rem;">
                     <div style="text-align: center; display: flex; flex-direction: column; gap: 1rem;">
-                        <div class="animate-bounce" style="font-size: 2.5rem;">🎭</div>
-                        <h2 class="font-cinzel text-gold-gradient" style="font-size: 1.875rem; letter-spacing: 0.3em; text-transform: uppercase;">Confirmar Asistencia</h2>
+                        <h2 class="font-cinzel text-gold-gradient" style="font-size: clamp(1.25rem, 5vw, 1.875rem); letter-spacing: 0.3em; text-transform: uppercase;">Confirmar Asistencia</h2>
                         <p class="font-playfair italic" style="color: rgba(255,255,255,0.5);">Regístrate para la gala más esperada del año</p>
                     </div>
                     

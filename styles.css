@@ -29,6 +29,8 @@ body {
     margin: 0;
     padding: 0;
     height: 100%;
+    -webkit-tap-highlight-color: rgba(212, 175, 55, 0.2);
+    touch-action: manipulation;
 }
 
 #root {
@@ -58,6 +60,18 @@ img {
     transform: translateZ(0);
     backface-visibility: hidden;
     perspective: 1000px;
+}
+
+/* Smooth scrolling for mobile */
+@media (max-width: 768px) {
+    * {
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    img {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
 }
 
 .font-cinzel {
@@ -309,6 +323,9 @@ img {
     display: inline-block;
     text-align: center;
     text-transform: uppercase;
+    min-height: 44px;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .btn-primary {
@@ -817,166 +834,199 @@ tbody td {
 
     /* Sections Padding */
     section {
-        padding: 2rem 1rem !important;
+        padding: 3rem 1.25rem !important;
     }
 
     /* Dresscode */
     .dresscode-grid {
         grid-template-columns: 1fr;
-        gap: 1rem;
+        gap: 1.25rem;
+    }
+
+    .dresscode-card {
+        min-height: 400px;
     }
 
     .dresscode-card h3 {
-        font-size: 1.25rem !important;
+        font-size: 1.5rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .dresscode-card p {
+        font-size: 0.7rem !important;
+        margin-top: 0.5rem !important;
     }
 
     h2 {
-        font-size: 1.5rem !important;
-        margin-bottom: 0.75rem !important;
-        letter-spacing: 0.1em !important;
+        font-size: 1.75rem !important;
+        margin-bottom: 1rem !important;
+        letter-spacing: 0.15em !important;
+        line-height: 1.3 !important;
     }
 
     /* Modal */
     .modal-overlay {
-        padding: 0.5rem !important;
+        padding: 0 !important;
     }
 
     .modal-container {
-        padding: 1.5rem 1rem !important;
-        max-width: 98vw !important;
-        max-height: 98vh !important;
+        padding: 1.5rem 1.25rem !important;
+        max-width: 100vw !important;
+        max-height: 100svh !important;
+        border-radius: 0 !important;
     }
 
     .modal-close {
-        top: 0.75rem !important;
-        right: 0.75rem !important;
-        width: 2.5rem !important;
-        height: 2.5rem !important;
+        top: 1rem !important;
+        right: 1rem !important;
+        width: 3rem !important;
+        height: 3rem !important;
+        z-index: 50 !important;
     }
 
     .modal-container h2 {
-        font-size: 1.25rem !important;
-        letter-spacing: 0.15em !important;
+        font-size: 1.35rem !important;
+        letter-spacing: 0.2em !important;
     }
 
     .modal-container h3 {
-        font-size: 1.75rem !important;
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
     }
 
     .form-input {
-        padding: 0.75rem !important;
-        font-size: 0.875rem !important;
+        padding: 1rem !important;
+        font-size: 1rem !important;
+        min-height: 48px !important;
     }
 
     .form-label {
-        font-size: 0.625rem !important;
+        font-size: 0.7rem !important;
+        margin-bottom: 0.5rem !important;
     }
 
     /* Timeline */
     .timeline-container {
-        padding-left: 0.5rem;
+        padding-left: 0.75rem;
     }
 
     .timeline-container::before {
-        left: 8px !important;
+        left: 10px !important;
     }
 
     .timeline-item {
-        padding-left: 2rem !important;
+        padding-left: 2.5rem !important;
+        margin-bottom: 2rem !important;
     }
 
     .timeline-dot {
-        left: -2px !important;
+        left: 0px !important;
     }
 
     /* Tables */
     table {
-        font-size: 0.75rem !important;
+        font-size: 0.8rem !important;
         display: block;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     thead th,
     tbody td {
-        padding: 0.5rem !important;
+        padding: 0.75rem 0.5rem !important;
         white-space: nowrap;
     }
 
     /* Buttons */
     .btn {
-        padding: 0.75rem 1.5rem !important;
-        font-size: 0.625rem !important;
+        padding: 1rem 2rem !important;
+        font-size: 0.7rem !important;
+        min-height: 48px !important;
+        width: 100%;
     }
 
     .btn-primary {
-        font-size: 0.75rem !important;
+        font-size: 0.8rem !important;
     }
 
     /* Text sizes */
     .font-playfair {
-        font-size: 1rem !important;
+        font-size: 1.1rem !important;
+        line-height: 1.5 !important;
     }
 
     p {
-        font-size: 0.875rem !important;
-        line-height: 1.5 !important;
+        font-size: 0.95rem !important;
+        line-height: 1.6 !important;
     }
 
     /* Footer */
     footer {
-        padding: 2rem 1rem !important;
+        padding: 3rem 1.25rem !important;
     }
 
     footer h4 {
-        font-size: 1.25rem !important;
-        letter-spacing: 0.2em !important;
+        font-size: 1.5rem !important;
+        letter-spacing: 0.25em !important;
+        line-height: 1.4 !important;
+        margin-bottom: 1.5rem !important;
     }
 
     footer .btn {
-        padding: 1rem 2rem !important;
-        font-size: 0.75rem !important;
+        padding: 1.25rem 2rem !important;
+        font-size: 0.8rem !important;
         width: 100%;
+        min-height: 56px !important;
     }
 
     footer>div>div {
         flex-direction: column !important;
-        gap: 1.5rem !important;
+        gap: 2rem !important;
     }
 
     /* Dashboard tabs */
     .tabs-container {
-        gap: 0.25rem;
+        gap: 0.5rem;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.5rem;
     }
 
     .tab-button {
-        padding: 0.5rem 1rem !important;
-        font-size: 0.625rem !important;
+        padding: 0.75rem 1.25rem !important;
+        font-size: 0.7rem !important;
         white-space: nowrap;
+        min-height: 44px !important;
     }
 
     .tab-button span {
-        font-size: 0.875rem;
+        font-size: 1rem;
     }
 
     /* Categories grid */
     .category-grid {
         grid-template-columns: 1fr !important;
+        gap: 1rem !important;
     }
 }
 
 /* Extra small devices - Móviles pequeños */
 @media (max-width: 375px) {
     .hero-title {
-        font-size: 1.75rem !important;
+        font-size: 2rem !important;
+        letter-spacing: 0.02em !important;
+    }
+
+    .hero-section p {
+        font-size: 0.9rem !important;
     }
 
     .countdown-value {
-        font-size: 1.5rem !important;
+        font-size: 1.75rem !important;
     }
 
     .countdown-item {
-        min-width: 100%;
+        min-width: calc(50% - 0.5rem);
     }
 
     .modal-container {
@@ -984,12 +1034,22 @@ tbody td {
     }
 
     .modal-container h3 {
-        font-size: 1.5rem !important;
+        font-size: 1.65rem !important;
     }
 
     .btn {
-        padding: 0.75rem 1rem !important;
-        font-size: 0.625rem !important;
+        padding: 1rem 1.5rem !important;
+        font-size: 0.65rem !important;
+        min-height: 48px !important;
+    }
+
+    footer h4 {
+        font-size: 1.25rem !important;
+        letter-spacing: 0.2em !important;
+    }
+
+    section {
+        padding: 2.5rem 1rem !important;
     }
 }
 
